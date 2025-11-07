@@ -9,6 +9,12 @@ import (
 	_ "github.com/go-sql-driver/mysql" // driver
 )
 
+type DBTX interface {
+	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
+	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
+	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
+}
+
 // InitMySQL membuka koneksi dan mengatur pool.
 func InitMySQL(dsn string) *sql.DB {
 	db, err := sql.Open("mysql", dsn)

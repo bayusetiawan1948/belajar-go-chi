@@ -22,8 +22,10 @@ func main() {
 	initDb := database.InitMySQL(cfg.DSN())
 
 	bookModule := module.BookModule(initDb)
+	authModule := module.AuthModule(initDb)
 
 	routes.RegisterBookRoutes(r, bookModule)
+	routes.RegisterAuthRoutes(r, authModule)
 
 	http.ListenAndServe(":3000", r)
 }
