@@ -60,10 +60,12 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	deviceId := r.Header.Get("Device-Id")
 	if deviceId == "" {
 		jsonResponse(w, http.StatusBadRequest, "05", "device id tidak ditemukan", nil)
+		return
 	}
 	cookie, err := r.Cookie("refresh_token")
 	if err != nil {
 		jsonResponse(w, http.StatusBadRequest, "05", "cooke tdak ditemukan", nil)
+		return
 	}
 	res, err := h.Service.Logout(w, deviceId, cookie.Value)
 	if err != nil {
